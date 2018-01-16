@@ -15,4 +15,4 @@ URL调度、基本的网页内容下载器、基于爬虫实体类的爬虫实�
 3. PageProccessor 用于对下载的内容进行抽取，获得最终想要的数据
 4. Pipeline 用于对抽取的数据进行存储
 
-我的建议是按照这四个模块来写自己的采集代码。比如，在框架中我实现了两个基本的下载器： HTTP、WebDriver， 那么如果想要从“对象存储”下载内容可不可以？ 当然可以! 只需要实现一个 OssDownloader 继承 BaseDownloader 或者直接继承 IDownloader 接口就可以。同理，如果你想把数据存储到“对象存储”中， 也只需要实现一个 OssPipeline 继承 BasePipeline 或者直接继承 IPipeline。这样的好处是方便维护，只要是存储相关的，那么代码一定在相应的 Pipeline 中，不建议大家把所有代码都写在 Downloader 中, 你确实可以这么做，然后给空的 Processor 和 Pipeline给爬虫。
+我的建议是按照这四个模块来写自己的采集代码。比如，在框架中我实现了两个基本的下载器： HTTP、WebDriver， 那么如果想要从“对象存储”下载内容可不可以？ 当然可以! 只需要实现一个 OssDownloader 继承 BaseDownloader 或者直接继承 IDownloader 接口就可以。同理，如果你想把数据存储到“对象存储”中， 也只需要实现一个 OssPipeline 继承 BasePipeline 或者直接继承 IPipeline。这样的好处是方便维护，只要是存储相关的，那么代码一定在相应的 Pipeline 中，不建议大家把所有代码都写在 Downloader 中, 虽然你确实可以这么做。
