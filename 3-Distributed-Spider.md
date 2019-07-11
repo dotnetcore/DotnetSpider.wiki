@@ -2,52 +2,7 @@
 
 https://docs.docker.com/install/
 
-### 2. Install kafka
-
-#### pull images
-```
-$ docker pull wurstmeister/zookeeper
-$ docker pull wurstmeister/kafka
-```
-
-#### config docker-compose.yml
-
-```
-$ mkdir ~/kafka
-$ cd ~/kafka
-$ vi docker-compose.yml
-```
-paste below codes
-
-```
-version: '2'
-services:
-  zookeeper:
-    image: wurstmeister/zookeeper
-    ports:
-      - "2181:2181"
-  kafka:
-    image: wurstmeister/kafka
-    ports:
-      - "9092"
-    environment:
-      KAFKA_ADVERTISED_HOST_NAME: "192.168.31.6"
-      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - ~/kafka/data:/kafka
-```
-#### start docker compose
-
-```
-$ docker-compose up -d
-```
-
-if you need more broke
-
-```
-$ docker-compose scale kafka=3
-```
+### 2. Install docker compose
 
 ### 3. Install mysql
 
@@ -60,3 +15,30 @@ $ docker run --name mysql -d -p 3306:3306 --restart always -e MYSQL_ROOT_PASSWOR
 ```
 $ docker run -d  --restart always --name socat -v /var/run/docker.sock:/var/run/docker.sock -p 2376:2375 bobrik/socat TCP4-LISTEN:2375,fork,reuseaddr UNIX-CONNECT:/var/run/docker.sock
 ```
+
+### 5. Prepare directory and config file
+
+```
+$ mkdir -p ~/dotnetspider/portal
+$ curl https://raw.githubusercontent.com/dotnetcore/DotnetSpider/master/docker-compose.yml -o ~/dotnetspider
+$ curl https://raw.githubusercontent.com/dotnetcore/DotnetSpider/master/src/DotnetSpider.Portal/appsettings.json -o ~/dotnetspider/portal
+```
+change "zousong.com" to your ip address in the docker-compose.yml
+
+### 6. Start docker compose
+
+```
+$ docker-compose up -d
+```
+
+if you need more broke
+
+```
+$ docker-compose scale kafka=3
+```
+
+### 7. Usage
+
+
+
+
