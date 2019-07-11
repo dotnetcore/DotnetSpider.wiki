@@ -31,7 +31,7 @@ services:
     ports:
       - "9092"
     environment:
-      KAFKA_ADVERTISED_LISTENERS: 192.168.31.6
+      KAFKA_ADVERTISED_HOST_NAME: "192.168.31.6"
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
