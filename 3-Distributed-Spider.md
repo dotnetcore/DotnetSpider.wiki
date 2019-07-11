@@ -13,7 +13,8 @@ $ docker pull wurstmeister/kafka
 #### config docker-compose.yml
 
 ```
-$ mkdir ~/kafka & cd ~/kafka
+$ mkdir ~/kafka
+$ cd ~/kafka
 $ vi docker-compose.yml
 ```
 paste below codes
