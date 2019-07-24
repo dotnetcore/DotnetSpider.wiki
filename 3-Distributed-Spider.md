@@ -1,43 +1,58 @@
-### 1. Install docker
+### 1. Add hosts
+
+```
+{your ip}   my.com kafka1 kafka2 kafka3
+```
+### 2. Install docker
 
 https://docs.docker.com/install/
 
-### 2. Install docker compose
+### 3. Install docker compose
 
-### 3. Install mysql
+[https://github.com/docker/compose/releases](https://github.com/docker/compose/releases)
+
+### 4. Install mysql
 
 ```
-$ docker run --name mysql -d -p 3306:3306 --restart always -e MYSQL_ROOT_PASSWORD=1qazZAQ! mysql:5.7
+$ docker run --name mysql -d -p 3306:3306 --restart always -e MYSQL_ROOT_PASSWORD=1qazZAQ! mysql:latest
 ```
 
-### 4. Docker remote api for mac (if you work on mac)
+### 5. Docker remote api for mac (if you work on mac)
 
 ```
 $ docker run -d  --restart always --name socat -v /var/run/docker.sock:/var/run/docker.sock -p 2376:2375 bobrik/socat TCP4-LISTEN:2375,fork,reuseaddr UNIX-CONNECT:/var/run/docker.sock
 ```
 
-### 5. Prepare directory and config file
+### 6. Kafka
 
 ```
-$ mkdir -p ~/dotnetspider/portal
-$ curl https://raw.githubusercontent.com/dotnetcore/DotnetSpider/master/docker-compose.yml -o ~/dotnetspider
-$ curl https://raw.githubusercontent.com/dotnetcore/DotnetSpider/master/src/DotnetSpider.Portal/appsettings.json -o ~/dotnetspider/portal
-```
-change "zousong.com" to your ip address in the docker-compose.yml
-
-### 6. Start docker compose
-
-```
-$ docker-compose up -d
+$ mkdir ~/dotnetspider
+$ curl https://raw.githubusercontent.com/dotnetcore/DotnetSpider/master/docker/kafka.yml -o ~/dotnetspider
+$ curl https://raw.githubusercontent.com/dotnetcore/DotnetSpider/master/docker/reset_kafka.sh -o ~/dotnetspider
+$ cd ~/dotnetspider && sh reset_kafka.sh
 ```
 
-if you need more broke
+### 7. DotnetSpider.Portal
 
 ```
-$ docker-compose scale kafka=3
+$ curl https://raw.githubusercontent.com/dotnetcore/DotnetSpider/master/src/DotnetSpider.Portal/docker-compose.yml -o ~/dotnetspider/dotnetspider.portal.yml
+$ docker-compose -f ~/dotnetspider/dotnetspider.portal.yml up -d
 ```
 
-### 7. Usage
+### 8. DotnetSpider.DownloaderAgent
+
+```
+$ curl https://raw.githubusercontent.com/dotnetcore/DotnetSpider/master/src/DotnetSpider.DownloaderAgent/docker-compose.yml -o ~/dotnetspider/dotnetspider.agent.yml
+$ docker-compose -f ~/dotnetspider/dotnetspider.agent.yml up -d
+```
+
+### 9. Try run the sample spider
+
+```
+a. request http://localhost:7896
+b. click the "任务" menu
+c. click "run" and "ok" then see the status after click "history"
+```
 
 
 
