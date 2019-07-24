@@ -27,8 +27,8 @@ $ docker run -d  --restart always --name socat -v /var/run/docker.sock:/var/run/
 
 ```
 $ mkdir ~/dotnetspider
-$ curl https://raw.githubusercontent.com/dotnetcore/DotnetSpider/master/docker/kafka.yml -o ~/dotnetspider
-$ curl https://raw.githubusercontent.com/dotnetcore/DotnetSpider/master/docker/reset_kafka.sh -o ~/dotnetspider
+$ curl https://raw.githubusercontent.com/dotnetcore/DotnetSpider/master/docker/kafka.yml -o ~/dotnetspider/kafka.yml
+$ curl https://raw.githubusercontent.com/dotnetcore/DotnetSpider/master/docker/reset_kafka.sh -o ~/dotnetspider/reset_kafka.sh
 $ cd ~/dotnetspider && sh reset_kafka.sh
 ```
 
