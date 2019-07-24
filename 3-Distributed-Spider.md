@@ -54,6 +54,14 @@ b. click the "任务" menu
 c. click "run" and "ok" then see the status after click "history"
 ```
 
+### 10. Check logs
+
+check if agent download Reqeusts balance via logs follow below commands
+```
+$ docker logs test-agent1
+$ docker logs test-agent2
+```
+
 
 
 
