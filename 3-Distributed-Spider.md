@@ -1,7 +1,7 @@
 ### 1. Add hosts
 
 ```
-{your ip}   my.com kafka1 kafka2 kafka3
+{your docker host id}   my.com kafka1 kafka2 kafka3
 ```
 ### 2. Install docker
 
